@@ -505,7 +505,7 @@ const ListaAlunos = ({ onNovoPEI, onNovoPEI_EI, onNovoPAEE, onEditar, onImportar
 
 // 4A. FORMULÁRIO PEI
 const SistemaPEI = ({ alunoData, onVoltar, usuario }) => {
-  const estadoInicial = { tipoDocumento: 'PEI', aluno: '', nascimento: '', anoSerie: '', turma: '', responsaveis: '', diagnostico: '', cid: '', crm: '', resultadoAvaliacao: '', rotinaFamiliar: '', fatoresAmbientais: '', resumoAluno: '', anexos: {}, conteudos: {}, diario: {}, opcoes: {} };
+  const estadoInicial = { tipoDocumento: 'PEI', aluno: '', nascimento: '', anoSerie: '', turma: '', responsaveis: '', professor: '', monitor: '', diagnostico: '', cid: '', crm: '', resultadoAvaliacao: '', rotinaFamiliar: '', fatoresAmbientais: '', resumoAluno: '', anexos: {}, conteudos: {}, diario: {}, opcoes: {} };
 
   const [formData, setFormData] = useState(() => {
     if (alunoData) return { ...estadoInicial, ...alunoData, anexos: alunoData.anexos || {} };
@@ -627,6 +627,8 @@ const SistemaPEI = ({ alunoData, onVoltar, usuario }) => {
             <div className="print-input-group"><label style={s.label}>Ano/Série</label><input style={s.input} name="anoSerie" value={formData.anoSerie} onChange={handleChange} /></div>
             <div className="print-input-group"><label style={s.label}>Turma</label><input style={s.input} name="turma" value={formData.turma} onChange={handleChange} /></div>
             <div className="print-input-group"><label style={s.label}>Responsáveis</label><input style={s.input} name="responsaveis" value={formData.responsaveis} onChange={handleChange} /></div>
+            <div className="print-input-group"><label style={s.label}>Professor(a)</label><input style={s.input} name="professor" value={formData.professor} onChange={handleChange} /></div>
+            <div className="print-input-group"><label style={s.label}>Monitor(a) de apoio</label><input style={s.input} name="monitor" value={formData.monitor} onChange={handleChange} placeholder="Nome do monitor que acompanha o aluno" /></div>
           </div>
         </div>
       </div>
@@ -714,7 +716,7 @@ const SistemaPEI = ({ alunoData, onVoltar, usuario }) => {
 const SistemaPEI_EI = ({ alunoData, onVoltar, usuario }) => {
   const estadoInicial = {
     tipoDocumento: 'PEI-EI', aluno: '', nascimento: '', anoSerie: '2ª Etapa', turma: 'B',
-    responsaveis: '', diagnostico: '', cid: '', medico: '', crm: '', especificidades: '',
+    responsaveis: '', professor: '', monitor: '', diagnostico: '', cid: '', medico: '', crm: '', especificidades: '',
     qualMedicacao: '', frequenciaTerapia: '', outrosEspecialistas: '', relatorioAvaliacao: '',
     rotinaFamiliar: '', descricaoCompetenciasEF: '', descricaoCompetenciasET: '',
     organizativasEF: '', organizativasET: '', temporalidadeDescricao: '',
@@ -870,6 +872,8 @@ const SistemaPEI_EI = ({ alunoData, onVoltar, usuario }) => {
             <div className="print-input-group"><label style={s.label}>Data de Nascimento</label><input style={s.input} name="nascimento" value={formData.nascimento} onChange={handleChange} /></div>
             <div className="print-input-group"><label style={s.label}>Ano/Série</label><input style={s.input} name="anoSerie" value={formData.anoSerie} onChange={handleChange} placeholder="2ª Etapa" /></div>
             <div className="print-input-group"><label style={s.label}>Turma</label><input style={s.input} name="turma" value={formData.turma} onChange={handleChange} placeholder="B" /></div>
+            <div className="print-input-group"><label style={s.label}>Professor(a)</label><input style={s.input} name="professor" value={formData.professor} onChange={handleChange} /></div>
+            <div className="print-input-group"><label style={s.label}>Monitor(a) de apoio</label><input style={s.input} name="monitor" value={formData.monitor} onChange={handleChange} placeholder="Nome do monitor que acompanha o aluno" /></div>
           </div>
         </div>
       </div>
